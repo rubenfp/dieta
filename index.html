@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plan Nutricional Semanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f6f4ec;
+    --card: #fffdf8;
+    --ink: #2b2b26;
+    --ink-soft: #5c584f;
+    --sage: #4a6355;
+    --sage-light: #dfe8e0;
+    --gold: #d9a441;
+    --gold-light: #f7e9c9;
+    --teal: #355c68;
+    --teal-light: #dce8ea;
+    --line: #e4dfd0;
+    --scale-bg: #2b2b26;
+    --scale-text: #b7e4c7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    padding:32px 24px 60px;
+  }
+  .wrap{max-width:1100px;margin:0 auto;}
+
+  /* HEADER */
+  header{
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--sage);
+    font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:42px;
+    margin:6px 0 4px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{color:var(--ink-soft); font-size:15px;}
+
+  /* STATS BAR */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    margin:26px 0 18px;
+  }
+  .stat{
+    background:var(--card);
+    padding:16px 10px;
+    text-align:center;
+  }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:700;
+    color:var(--sage);
+  }
+  .stat .lab{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  .macro-strip{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+  }
+  .macro-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    font-weight:600;
+    padding:7px 14px;
+    border-radius:999px;
+    background:var(--sage-light);
+    color:var(--sage);
+  }
+  .macro-pill.gold{background:var(--gold-light); color:#8a6415;}
+  .macro-pill.teal{background:var(--teal-light); color:var(--teal);}
+
+  /* NOTE BOX */
+  .note{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--sage);
+    border-radius:8px;
+    padding:14px 18px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.55;
+    margin-bottom:34px;
+  }
+  .note b{color:var(--ink);}
+
+  /* DAY GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .day{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .day-head{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:700;
+    padding:12px 18px;
+    background:var(--ink);
+    color:#f6f4ec;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .day-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    font-weight:600;
+    opacity:.65;
+    letter-spacing:.05em;
+  }
+  .meal{
+    padding:12px 18px;
+    border-top:1px solid var(--line);
+  }
+  .meal-label{
+    font-size:10.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .meal.desayuno .meal-label{color:#8a6415;}
+  .meal.comida .meal-label{color:var(--sage);}
+  .meal.cena .meal-label{color:var(--teal);}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .desayuno .dot{background:var(--gold);}
+  .comida .dot{background:var(--sage);}
+  .cena .dot{background:var(--teal);}
+
+  .items{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+  .items li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+  }
+  .items li .name{color:var(--ink);}
+  .weight{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    font-weight:600;
+    color:var(--scale-text);
+    background:var(--scale-bg);
+    padding:2px 8px;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+
+  /* FOOTER */
+  .footer{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .panel h3{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    margin:0 0 10px;
+    color:var(--sage);
+  }
+  .panel ul{margin:0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7;}
+  .disclaimer{
+    grid-column:1 / -1;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    padding-top:8px;
+    border-top:1px dashed var(--line);
+  }
+
+  @media print{
+    body{padding:10px; background:#fff;}
+    .grid{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .day{border-color:#ccc;}
+    h1{font-size:30px;}
+  }
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .footer{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Plan personalizado · Para imprimir y colgar</div>
+    <h1>Proyecto Lobo</h1>
+    <div class="subtitle">Menú semanal · sin pescado · sin productos veganos forzados</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num">105→85</div><div class="lab">Peso kg</div></div>
+    <div class="stat"><div class="num">186</div><div class="lab">Altura cm</div></div>
+    <div class="stat"><div class="num">36</div><div class="lab">Años</div></div>
+    <div class="stat"><div class="num">~2.400</div><div class="lab">Kcal / día</div></div>
+    <div class="stat"><div class="num">~0,6</div><div class="lab">Kg perdidos/sem</div></div>
+  </div>
+
+  <div class="macro-strip">
+    <div class="macro-pill">Proteína · 180 g (30%)</div>
+    <div class="macro-pill gold">Hidratos · 240 g (40%)</div>
+    <div class="macro-pill teal">Grasas · 85 g (30%)</div>
+    <div class="macro-pill">Agua · 2,5-3 L/día</div>
+  </div>
+
+  <div class="note">
+    <b>La estrategia, en corto:</b> con tu peso y altura tu gasto energético estimado (TDEE) ronda las 3.150 kcal/día
+    (actividad moderada). Comiendo ~2.400 kcal/día generamos un déficit de ~600-700 kcal, suficiente para perder
+    grasa sin perder demasiado músculo si mantienes la proteína alta (~1,7 g/kg de tu peso objetivo) y entrenas fuerza
+    2-3 veces por semana. A este ritmo, bajar de 105 a 85 kg te llevará aproximadamente <b>7-8 meses</b>. Los pesos
+    de los alimentos son en <b>crudo salvo que se indique "cocido"</b>; usa una báscula de cocina las primeras semanas
+    hasta que calcules las raciones a ojo.
+  </div>
+
+  <div class="grid">
+
+    <div class="day">
+      <div class="day-head">Lunes <span class="tag">DÍA 1</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Pan integral</span><span class="weight">70 g</span></li>
+          <li><span class="name">Huevos revueltos (2 uds)</span><span class="weight">100 g</span></li>
+          <li><span class="name">Aguacate</span><span class="weight">60 g</span></li>
+          <li><span class="name">Tomate</span><span class="weight">80 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Pechuga de pollo plancha</span><span class="weight">180 g</span></li>
+          <li><span class="name">Arroz integral (cocido)</span><span class="weight">200 g</span></li>
+          <li><span class="name">Ensalada mixta</span><span class="weight">150 g</span></li>
+          <li><span class="name">Aceite de oliva</span><span class="weight">15 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Claras + 1 huevo entero</span><span class="weight">150 g</span></li>
+          <li><span class="name">Espárragos trigueros</span><span class="weight">150 g</span></li>
+          <li><span class="name">Pan integral</span><span class="weight">40 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">Martes <span class="tag">DÍA 2</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Yogur natural sin azúcar</span><span class="weight">200 g</span></li>
+          <li><span class="name">Avena</span><span class="weight">50 g</span></li>
+          <li><span class="name">Plátano</span><span class="weight">100 g</span></li>
+          <li><span class="name">Nueces</span><span class="weight">20 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Lomo de cerdo plancha</span><span class="weight">180 g</span></li>
+          <li><span class="name">Patata cocida</span><span class="weight">220 g</span></li>
+          <li><span class="name">Judías verdes</span><span class="weight">150 g</span></li>
+          <li><span class="name">Aceite de oliva</span><span class="weight">10 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Pechuga de pavo</span><span class="weight">150 g</span></li>
+          <li><span class="name">Calabacín salteado</span><span class="weight">200 g</span></li>
+          <li><span class="name">Boniato asado</span><span class="weight">120 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">Miércoles <span class="tag">DÍA 3</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Tostada integral</span><span class="weight">70 g</span></li>
+          <li><span class="name">Queso fresco batido 0%</span><span class="weight">150 g</span></li>
+          <li><span class="name">Fresas</span><span class="weight">100 g</span></li>
+          <li><span class="name">Miel</span><span class="weight">10 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Ternera picada 5% mg</span><span class="weight">180 g</span></li>
+          <li><span class="name">Quinoa (cocida)</span><span class="weight">180 g</span></li>
+          <li><span class="name">Brócoli al vapor</span><span class="weight">200 g</span></li>
+          <li><span class="name">Aceite de oliva</span><span class="weight">10 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Revuelto (2 huevos) con setas</span><span class="weight">150 g</span></li>
+          <li><span class="name">Pan integral</span><span class="weight">40 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">Jueves <span class="tag">DÍA 4</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Huevos revueltos (2 uds)</span><span class="weight">100 g</span></li>
+          <li><span class="name">Espinacas salteadas</span><span class="weight">100 g</span></li>
+          <li><span class="name">Pan integral</span><span class="weight">50 g</span></li>
+          <li><span class="name">Aceite de oliva</span><span class="weight">5 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Pechuga de pollo plancha</span><span class="weight">180 g</span></li>
+          <li><span class="name">Arroz basmati (cocido)</span><span class="weight">200 g</span></li>
+          <li><span class="name">Pimientos asados</span><span class="weight">150 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Hamburguesa de pavo casera</span><span class="weight">150 g</span></li>
+          <li><span class="name">Ensalada verde</span><span class="weight">150 g</span></li>
+          <li><span class="name">Boniato asado</span><span class="weight">120 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">Viernes <span class="tag">DÍA 5</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Tortitas de avena (avena+huevo+plátano)</span><span class="weight">170 g</span></li>
+          <li><span class="name">Arándanos</span><span class="weight">80 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Solomillo de cerdo</span><span class="weight">180 g</span></li>
+          <li><span class="name">Puré de patata</span><span class="weight">200 g</span></li>
+          <li><span class="name">Judías verdes</span><span class="weight">150 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Tortilla francesa (3 huevos)</span><span class="weight">150 g</span></li>
+          <li><span class="name">Champiñones salteados</span><span class="weight">100 g</span></li>
+          <li><span class="name">Pan integral</span><span class="weight">40 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">Sábado <span class="tag">DÍA 6</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Tostada integral</span><span class="weight">70 g</span></li>
+          <li><span class="name">Aguacate</span><span class="weight">70 g</span></li>
+          <li><span class="name">Huevo poché</span><span class="weight">1 ud</span></li>
+          <li><span class="name">Tomate cherry</span><span class="weight">80 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Pollo al curry (pechuga)</span><span class="weight">180 g</span></li>
+          <li><span class="name">Leche de coco light</span><span class="weight">60 ml</span></li>
+          <li><span class="name">Verduras salteadas</span><span class="weight">150 g</span></li>
+          <li><span class="name">Arroz integral (cocido)</span><span class="weight">180 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Pizza casera base integral</span><span class="weight">90 g</span></li>
+          <li><span class="name">Mozzarella light</span><span class="weight">60 g</span></li>
+          <li><span class="name">Pavo en tiras</span><span class="weight">100 g</span></li>
+          <li><span class="name">Verduras (pimiento, cebolla)</span><span class="weight">100 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">Domingo <span class="tag">DÍA 7</span></div>
+      <div class="meal desayuno">
+        <div class="meal-label"><span class="dot"></span>Desayuno</div>
+        <ul class="items">
+          <li><span class="name">Huevos revueltos (3 uds)</span><span class="weight">150 g</span></li>
+          <li><span class="name">Bacon de pavo</span><span class="weight">30 g</span></li>
+          <li><span class="name">Tomate</span><span class="weight">80 g</span></li>
+          <li><span class="name">Pan integral</span><span class="weight">30 g</span></li>
+        </ul>
+      </div>
+      <div class="meal comida">
+        <div class="meal-label"><span class="dot"></span>Comida</div>
+        <ul class="items">
+          <li><span class="name">Asado de ternera</span><span class="weight">180 g</span></li>
+          <li><span class="name">Patatas panadera</span><span class="weight">200 g</span></li>
+          <li><span class="name">Ensalada</span><span class="weight">150 g</span></li>
+        </ul>
+      </div>
+      <div class="meal cena">
+        <div class="meal-label"><span class="dot"></span>Cena</div>
+        <ul class="items">
+          <li><span class="name">Crema de calabacín</span><span class="weight">300 g</span></li>
+          <li><span class="name">Pechuga de pollo desmenuzada</span><span class="weight">120 g</span></li>
+          <li><span class="name">Picatostes integrales</span><span class="weight">20 g</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="panel">
+      <h3>Hábitos que aceleran el objetivo</h3>
+      <ul>
+        <li>Fuerza 2-3 días/semana + 7.000-8.000 pasos diarios</li>
+        <li>7-8 horas de sueño (el descanso regula el apetito)</li>
+        <li>Pésate 1 vez/semana, en ayunas, y saca la media mensual</li>
+        <li>Verdura en comida y cena antes que nada más en el plato</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Ajustes si te estancas</h3>
+      <ul>
+        <li>Si en 3 semanas no baja el peso medio: -150/200 kcal (reduce arroz/pan)</li>
+        <li>Si tienes mucha hambre: sube verdura y proteína, no grasa</li>
+        <li>Puedes intercambiar comidas entre días de la misma columna</li>
+        <li>Fruta de temporada libre entre horas si hace falta</li>
+      </ul>
+    </div>
+    <div class="disclaimer">
+      Plan orientativo elaborado con fórmulas estándar (Mifflin-St Jeor) a partir de los datos que has dado.
+      No sustituye una valoración médica o de un/a dietista-nutricionista colegiado/a, especialmente si tienes
+      alguna condición de salud. Consulta con un profesional antes de empezar, sobre todo si vas a combinarlo
+      con entrenamiento intenso.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
